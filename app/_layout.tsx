@@ -1,24 +1,24 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import * as React from "react";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import IndexScreen from "./index";
+import MainScreen from "./Main";
 
-export const unstable_settings = {
-  anchor: '(tabs)',
+type RootStackParamList = {
+  Index: undefined;
+  Main: undefined;
 };
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
+export default function RootLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+  
+    <Stack.Navigator initialRouteName="Index">
+      <Stack.Screen name="Index" component={IndexScreen} />
+      <Stack.Screen name="Main" component={MainScreen} />
+    </Stack.Navigator>
   );
 }
+
+
